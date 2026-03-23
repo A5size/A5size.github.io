@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keishu Utimula — Independent Researcher</title>
+<meta name="description" content="Portfolio of Keishu Utimula — Independent researcher interested in physics, artificial life, mathematical modeling, and computational science.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #FAFAF7;
+  --bg-alt: #F0EDE6;
+  --bg-card: #FFFFFF;
+  --text: #1A1A1A;
+  --text-secondary: #555550;
+  --text-tertiary: #888880;
+  --accent: #2D5A3D;
+  --accent-light: #3D7A53;
+  --accent-bg: #E8F0EA;
+  --border: #D8D4CC;
+  --border-light: #E8E4DC;
+  --shadow: rgba(0,0,0,0.06);
+  --shadow-md: rgba(0,0,0,0.1);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Source Sans 3', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --max-w: 860px;
+  --section-gap: 5rem;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Utility ─── */
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem; }
+section { padding: 4rem 0; }
+
+/* ─── Language toggle ─── */
+.lang-en { display: inline; }
+.lang-ja { display: none; }
+body.ja .lang-en { display: none; }
+body.ja .lang-ja { display: inline; }
+.lang-en-block { display: block; }
+.lang-ja-block { display: none; }
+body.ja .lang-en-block { display: none; }
+body.ja .lang-ja-block { display: block; }
+
+/* ─── Top bar ─── */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(250,250,247,0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-light);
+  transition: box-shadow .3s;
+}
+.topbar.scrolled { box-shadow: 0 2px 20px var(--shadow); }
+.topbar-inner {
+  max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+}
+.topbar-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem; font-weight: 600;
+  color: var(--text); text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.topbar-right { display: flex; align-items: center; gap: 0.25rem; }
+.nav-link {
+  font-size: 0.82rem; color: var(--text-secondary);
+  text-decoration: none; padding: 0.35rem 0.6rem;
+  border-radius: 6px; transition: all .2s;
+  letter-spacing: 0.01em;
+}
+.nav-link:hover { color: var(--accent); background: var(--accent-bg); }
+.lang-btn {
+  font-size: 0.78rem; font-weight: 600;
+  color: var(--accent); background: var(--accent-bg);
+  border: 1px solid transparent; border-radius: 6px;
+  padding: 0.3rem 0.65rem; cursor: pointer;
+  transition: all .2s; margin-left: 0.5rem;
+  font-family: var(--font-body);
+}
+.lang-btn:hover { background: var(--accent); color: #fff; }
+
+/* ─── Hero ─── */
+.hero {
+  padding-top: calc(56px + 4rem);
+  padding-bottom: 3rem;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 3.8rem);
+  font-weight: 700; line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+}
+.hero-subtitle {
+  font-size: 1.05rem; color: var(--accent);
+  font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; margin-bottom: 1.2rem;
+}
+.hero-bio {
+  font-size: 1.08rem; color: var(--text-secondary);
+  max-width: 600px; line-height: 1.75;
+}
+.hero-links {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  margin-top: 1.8rem;
+}
+.hero-links a {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.82rem; color: var(--text-secondary);
+  text-decoration: none; padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border); border-radius: 20px;
+  transition: all .25s; font-weight: 500;
+}
+.hero-links a:hover {
+  border-color: var(--accent); color: var(--accent);
+  background: var(--accent-bg);
+}
+.hero-links a svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* ─── Section headings ─── */
+.section-heading {
+  font-family: var(--font-display);
+  font-size: 2rem; font-weight: 700;
+  margin-bottom: 0.3rem; letter-spacing: -0.01em;
+}
+.section-rule {
+  width: 40px; height: 2px; background: var(--accent);
+  margin-bottom: 2.5rem; border: none;
+}
+
+/* ─── Project images ─── */
+.project-images {
+  display: flex; gap: 0.6rem;
+  margin-bottom: 1.2rem;
+  border-radius: 8px;
+}
+.project-images img {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  cursor: pointer;
+  background: var(--bg-alt);
+}
+.project-images.single img {
+  max-height: 280px;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 999;
+  background: rgba(0,0,0,0.85);
+  display: none; align-items: center; justify-content: center;
+  cursor: zoom-out;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.lightbox.active { display: flex; }
+.lightbox img {
+  max-width: 92vw; max-height: 90vh;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+/* ─── Project cards ─── */
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  transition: box-shadow .3s, border-color .3s;
+}
+.project-card:hover {
+  box-shadow: 0 8px 30px var(--shadow);
+  border-color: var(--border);
+}
+.project-card-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+.project-year {
+  font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--accent); background: var(--accent-bg);
+  padding: 0.2rem 0.6rem; border-radius: 4px;
+  white-space: nowrap; flex-shrink: 0; font-weight: 500;
+}
+.project-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem; font-weight: 700;
+  line-height: 1.3; color: var(--text);
+}
+.project-impl {
+  font-family: var(--font-mono); font-size: 0.8rem;
+  color: var(--text-tertiary); margin-bottom: 0.6rem;
+}
+.project-desc {
+  font-size: 0.95rem; color: var(--text-secondary);
+  line-height: 1.75; margin-bottom: 1rem;
+}
+.project-tech {
+  display: flex; flex-wrap: wrap; gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+.project-tech span {
+  font-family: var(--font-mono); font-size: 0.72rem;
+  background: var(--bg-alt); color: var(--text-secondary);
+  padding: 0.2rem 0.55rem; border-radius: 4px;
+}
+.project-links {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+}
+.project-links a {
+  font-size: 0.82rem; color: var(--accent);
+  text-decoration: none; padding: 0.3rem 0.65rem;
+  border: 1px solid var(--accent-bg); border-radius: 6px;
+  transition: all .2s; font-weight: 500;
+}
+.project-links a:hover {
+  background: var(--accent); color: #fff;
+  border-color: var(--accent);
+}
+
+/* ─── Publications ─── */
+.pub-group-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem; font-weight: 600;
+  color: var(--text); margin-bottom: 1rem;
+  margin-top: 2rem; padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--border-light);
+}
+.pub-group-title:first-of-type { margin-top: 0; }
+.pub-item {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.93rem; line-height: 1.65;
+}
+.pub-item:last-child { border-bottom: none; }
+.pub-title {
+  font-weight: 600; color: var(--text);
+}
+.pub-authors {
+  color: var(--text-secondary); font-size: 0.88rem;
+}
+.pub-authors .me { font-weight: 700; color: var(--text); }
+.pub-venue {
+  font-style: italic; color: var(--text-tertiary);
+  font-size: 0.88rem;
+}
+.pub-doi a {
+  font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--accent); text-decoration: none;
+}
+.pub-doi a:hover { text-decoration: underline; }
+
+/* ─── Awards / Education / Funding ─── */
+.info-list { list-style: none; }
+.info-item {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-light);
+  display: flex; gap: 1rem; align-items: baseline;
+}
+.info-item:last-child { border-bottom: none; }
+.info-year {
+  font-family: var(--font-mono); font-size: 0.82rem;
+  color: var(--accent); min-width: 80px; flex-shrink: 0;
+  font-weight: 500;
+}
+.info-content { font-size: 0.95rem; line-height: 1.65; }
+.info-content strong { font-weight: 600; }
+.info-sub { color: var(--text-secondary); font-size: 0.88rem; }
+
+/* ─── Footer ─── */
+footer {
+  border-top: 1px solid var(--border-light);
+  padding: 2rem 0;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-tertiary);
+}
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* ─── Responsive ─── */
+@media (max-width: 640px) {
+  :root { --section-gap: 3rem; }
+  .topbar-inner { height: 50px; }
+  .nav-link { display: none; }
+  .hero { padding-top: calc(50px + 2.5rem); }
+  .project-card { padding: 1.4rem; }
+  .project-card-header { flex-direction: column-reverse; gap: 0.4rem; }
+  .info-item { flex-direction: column; gap: 0.2rem; }
+  .info-year { min-width: auto; }
+}
+
+/* ─── Animations ─── */
+.fade-in {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ TOP BAR ═══════════ -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a href="#" class="topbar-name">K. Utimula</a>
+    <div class="topbar-right">
+      <a href="#projects" class="nav-link"><span class="lang-en">Projects</span><span class="lang-ja">作品</span></a>
+      <a href="#publications" class="nav-link"><span class="lang-en">Publications</span><span class="lang-ja">論文</span></a>
+      <a href="#awards" class="nav-link"><span class="lang-en">Awards</span><span class="lang-ja">受賞</span></a>
+      <a href="#education" class="nav-link"><span class="lang-en">Education</span><span class="lang-ja">学歴</span></a>
+      <button class="lang-btn" id="langToggle" onclick="toggleLang()">日本語</button>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="container">
+    <h1>Keishu Utimula</h1>
+    <div class="hero-subtitle">Independent Researcher</div>
+    <p class="hero-bio">
+      <span class="lang-en">Independent researcher interested in physics, artificial life, mathematical modeling, and computational science.</span>
+      <span class="lang-ja">物理、人工生命、数理モデル、計算科学に興味があり、個人で細々と研究をしています。</span>
+    </p>
+    <div class="hero-links">
+      <a href="https://github.com/A5size" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .3z"/></svg>
+        GitHub
+      </a>
+      <a href="https://scholar.google.co.jp/citations?user=WZJQvWYAAAAJ&hl=ja" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 13.6V24h4.1V13.6L12 11l-2.7-2L5.2 13.6zM12 0L0 9.5l4.1 3L12 6.1l7.9 6.4 4.1-3L12 0zm7.8 10.1L12 16.5l-4.1-3.1v3.9L12 21l4.1-3.7v-3.9l3.7-3.3z"/></svg>
+        Scholar
+      </a>
+      <a href="https://x.com/alife_praparat" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        X
+      </a>
+      <a href="https://www.linkedin.com/in/keishu-utimula-844736170/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://youtube.com/@pc3128?si=cb_VtmXlDpHxN7L2" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2 31.4 31.4 0 000 12a31.4 31.4 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31.4 31.4 0 0024 12a31.4 31.4 0 00-.5-5.8zM9.5 15.6V8.4l6.3 3.6z"/></svg>
+        YouTube
+      </a>
+      <a href="https://www.nicovideo.jp/user/32680367" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 6l2-2h16l2 2v12l-2 2H4l-2-2V6zm3 1v10h14V7H5zm3 2l6 4-6 4V9z"/></svg>
+        <span class="lang-en">Niconico</span><span class="lang-ja">ニコニコ</span>
+      </a>
+      <a href="https://blog.hatena.ne.jp/A5size/a5size.hatenablog.com" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v16H4V4zm2 2v12h12V6H6zm5 2h2v4h-2V8zm0 5h2v2h-2v-2z"/></svg>
+        Blog
+      </a>
+      <a href="https://kakuyomu.jp/users/a5size" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V4a2 2 0 00-2-2H6zm1 4h10v2H7V6zm0 4h10v2H7v-2zm0 4h7v2H7v-2z"/></svg>
+        <span class="lang-en">Kakuyomu</span><span class="lang-ja">カクヨム</span>
+      </a>
+      <a href="https://buymeacoffee.com/alife_praparat" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.2 7H21a2 2 0 010 4h-.8a8 8 0 01-1.5 3.5c-1.2 1.5-2.8 2.3-4.7 2.5v1.5h2a.5.5 0 010 1H8a.5.5 0 010-1h2V17c-1.9-.2-3.5-1-4.7-2.5A8 8 0 013.8 11H3a.5.5 0 010-1h1V7H3a.5.5 0 010-1h17.2zM5 10v1a6.5 6.5 0 007 6 6.5 6.5 0 007-6v-1H5z"/></svg>
+        Support
+      </a>
+      <a href="mailto:mwkumk1702@icloud.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg>
+        Email
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PROJECTS ═══════════ -->
+<section id="projects">
+  <div class="container">
+    <h2 class="section-heading fade-in"><span class="lang-en">Projects</span><span class="lang-ja">作品</span></h2>
+    <hr class="section-rule fade-in">
+
+    <!-- Project 1: LOGOS-CA -->
+    <div class="project-card fade-in">
+      <div class="project-card-header">
+        <div>
+          <div class="project-title">
+            <span class="lang-en">LOGOS-CA: A Cellular Automaton Using Natural Language as State and Rule</span>
+            <span class="lang-ja">LOGOS-CA：自然言語駆動型セルオートマトン</span>
+          </div>
+          <div class="project-impl">LOGOS-CA</div>
+        </div>
+        <span class="project-year">2026</span>
+      </div>
+      <div class="project-images single">
+        <img src="images/logos-ca-thumbnail.png" alt="LOGOS-CA simulation grid progression" onclick="openLightbox(this)">
+      </div>
+      <p class="project-desc">
+        <span class="lang-en">A cellular automaton framework in which both states and rules are described in natural language and state transitions are delegated to an LLM. It aims to move beyond fixed numerical states and hard-coded rules, and experimentally validates the framework on forest-fire and artificial-life settings.</span>
+        <span class="lang-ja">セルの状態と更新ルールを自然言語で表現し、各セルの次状態をLLMに委ねるセル・オートマトンです。単なる数値による状態と固定されたルールという制約を超えて、より豊かなシミュレーションの場を我々に提供することを目指しました。森林火災シミュレーションと人工生命を対象に実験的検証を行いました。</span>
+      </p>
+      <div class="project-tech">
+        <span>Python</span><span>OpenAI API</span><span>NumPy</span>
+      </div>
+      <div class="project-links">
+        <a href="https://arxiv.org/abs/2602.00036" target="_blank">arXiv</a>
+        <a href="https://github.com/A5size/LOGOS-CA" target="_blank">GitHub</a>
+        <a href="https://www.nicovideo.jp/watch/sm46034403" target="_blank"><span class="lang-en">Video (Niconico)</span><span class="lang-ja">動画 (ニコニコ)</span></a>
+        <a href="https://youtu.be/WOEldrAqe4I?si=YsFuGj79pCnO_n8p" target="_blank">YouTube</a>
+      </div>
+    </div>
+
+    <!-- Project 2: angel-passes -->
+    <div class="project-card fade-in">
+      <div class="project-card-header">
+        <div>
+          <div class="project-title">
+            <span class="lang-en">A Model of Silence, or the Probability of "Un Ange Passe"</span>
+            <span class="lang-ja">沈黙の数理モデル、あるいは天使の通る確率について</span>
+          </div>
+          <div class="project-impl">angel-passes</div>
+        </div>
+        <span class="project-year">2025</span>
+      </div>
+      <div class="project-images">
+        <img src="images/angel-passes-thumbnail1.png" alt="Silence probability phase diagram" onclick="openLightbox(this)">
+        <img src="images/angel-passes-thumbnail2.png" alt="Speaking agents time series and distribution" onclick="openLightbox(this)">
+      </div>
+      <p class="project-desc">
+        <span class="lang-en">A mathematical model of sudden conversational silence in co-present groups, using agents with binary speaking states and mutual interactions. It provides a quantitative framework for studying the emergence of silence in settings such as cafés, classrooms, and meetings.</span>
+        <span class="lang-ja">会話の場で突発的に生じる沈黙を、発話 / 沈黙の二値状態と相互作用行列を持つエージェント系として数理的に定式化した研究です。カフェ、教室、会議のような共在的会話集団における沈黙の発生確率や相転移的挙動を解析する枠組みとして提示されています。</span>
+      </p>
+      <div class="project-tech">
+        <span>Python</span><span>Fortran</span><span>Makefile</span>
+      </div>
+      <div class="project-links">
+        <a href="https://arxiv.org/abs/2504.13931" target="_blank">arXiv</a>
+        <a href="https://github.com/A5size/angel-passes" target="_blank">GitHub</a>
+        <a href="https://www.nicovideo.jp/watch/sm45066331" target="_blank"><span class="lang-en">Video (Niconico)</span><span class="lang-ja">動画 (ニコニコ)</span></a>
+        <a href="https://youtu.be/dS63bGCJVmY?si=l3xdiQSnjzPojgtg" target="_blank">YouTube</a>
+      </div>
+    </div>
+
+    <!-- Project 3: OpenPraparat -->
+    <div class="project-card fade-in">
+      <div class="project-card-header">
+        <div>
+          <div class="project-title">
+            <span class="lang-en">Artificial Life using a Book and Bookmarker</span>
+            <span class="lang-ja">本と栞を使った人工生命</span>
+          </div>
+          <div class="project-impl">OpenPraparat</div>
+        </div>
+        <span class="project-year">2022</span>
+      </div>
+      <div class="project-images">
+        <img src="images/OpenPraparat-thumbnail1.png" alt="OpenPraparat dumbbell-shaped creatures" onclick="openLightbox(this)">
+        <img src="images/OpenPraparat-thumbnail2.png" alt="OpenPraparat reticulated creatures" onclick="openLightbox(this)">
+      </div>
+      <p class="project-desc">
+        <span class="lang-en">An artificial life model in which a "book" is read sequentially as genetic information and four actions—expansion, connection, disconnection, and transition—generate organisms with flexible morphology and behavior. The work proposes a new framework that combines characteristics of cellular automata and Karl Sims-style virtual creatures to model reproduction, development, and interactions.</span>
+        <span class="lang-ja">本を遺伝情報として逐次読み出しながら、展開・結合・分離・遷移を反復することで、形態と振る舞いに対して高い自由度を持つ人工生命モデルを構成した研究です。セルオートマトンと Karl Sims 系の人工生命モデルの特徴を抽出し、生殖、発生、個体間相互作用を扱える新しい枠組みとして提案しています。</span>
+      </p>
+      <div class="project-tech">
+        <span>C / C++</span><span>Fortran</span><span>OpenGL / GLFW</span><span>Makefile</span>
+      </div>
+      <div class="project-links">
+        <a href="https://arxiv.org/abs/2210.12854" target="_blank">arXiv</a>
+        <a href="https://github.com/A5size/OpenPraparat" target="_blank">GitHub</a>
+        <a href="https://youtu.be/k4paBpTIf18?si=Vm30DRtV1m77iE5e" target="_blank">YouTube</a>
+      </div>
+    </div>
+
+    <!-- Project 4: Double Slit -->
+    <div class="project-card fade-in">
+      <div class="project-card-header">
+        <div>
+          <div class="project-title">
+            <span class="lang-en">Double Slit Quantum Simulation</span>
+            <span class="lang-ja">二重スリット量子シミュレーション</span>
+          </div>
+        </div>
+        <span class="project-year">&mdash;</span>
+      </div>
+      <div class="project-images single">
+        <img src="images/double-slit-simulation-thumbnail.png" alt="Double slit quantum simulation probability density" onclick="openLightbox(this)">
+      </div>
+      <p class="project-desc">
+        <span class="lang-en">A computational project for simulating and visualizing the double-slit quantum experiment by solving the two-dimensional Schrödinger equation with finite differences and a 4th-order Runge–Kutta scheme. Numerical computation is handled in Fortran, while execution and visualization are managed in Python.</span>
+        <span class="lang-ja">二次元シュレディンガー方程式を有限差分法と4次のルンゲ＝クッタ法で数値的に解き、二重スリット実験の確率密度と干渉像を可視化するプロジェクトです。Fortran による計算核と Python による実行・可視化を分離した構成になっています。</span>
+      </p>
+      <div class="project-tech">
+        <span>Fortran</span><span>Python</span><span>NumPy</span><span>Matplotlib</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/A5size/double-slit-simulation" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ PUBLICATIONS ═══════════ -->
+<section id="publications" style="background: var(--bg-alt);">
+  <div class="container">
+    <h2 class="section-heading fade-in"><span class="lang-en">Publications</span><span class="lang-ja">論文・研究成果</span></h2>
+    <hr class="section-rule fade-in">
+
+    <!-- Journal articles -->
+    <div class="pub-group-title fade-in"><span class="lang-en">Journal Articles</span><span class="lang-ja">査読誌論文</span></div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">Guideless Artificial Life Model for Reproduction, Development, and Interactions</div>
+      <div class="pub-authors"><span class="me">Keishu Utimula</span></div>
+      <div class="pub-venue">Artificial Life 31(1), 31–64</div>
+      <div class="pub-doi"><a href="https://doi.org/10.1162/artl_a_00466" target="_blank">DOI: 10.1162/artl_a_00466</a></div>
+    </div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">Using reinforcement learning to autonomously identify sources of error for agents in group missions</div>
+      <div class="pub-authors"><span class="me">Keishu Utimula</span>, Ken-taro Hayaschi, Trevor J. Bihl, Kenta Hongo, Ryo Maezono</div>
+      <div class="pub-venue">Frontiers in Control Engineering 5, 1402621, 2024</div>
+    </div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">
+        <span class="lang-en">Classification, Identification, and Prediction of Crystal Structures Using Data Science</span>
+        <span class="lang-ja">データサイエンスを活用した結晶構造の分類，識別，予測</span>
+      </div>
+      <div class="pub-authors">
+        <span class="lang-en">Ryo Maezono, Genki Prayogo, Peng Song, Tomohiro Ichiba, <span class="me">Keishu Utimula</span>, Kenta Hongo, Kousuke Nakano</span>
+        <span class="lang-ja">前園 涼，ゲンキ・プラヨゴ，宋 鵬，市場 友宏，<span class="me">内村 慶舟</span>，本郷 研太，中野 晃佑</span>
+      </div>
+      <div class="pub-venue">
+        <span class="lang-en">Journal of the Crystallographic Society of Japan 65(2), 122–127, 2023</span>
+        <span class="lang-ja">日本結晶学会誌 65(2), 122–127, 2023</span>
+      </div>
+      <div class="pub-doi"><a href="https://doi.org/10.5940/jcrsj.65.122" target="_blank">DOI: 10.5940/jcrsj.65.122</a></div>
+    </div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">Feature space of XRD patterns constructed by an autoencoder</div>
+      <div class="pub-authors"><span class="me">Keishu Utimula</span>, Masao Yano, Hiroyuki Kimoto, Kenta Hongo, Kousuke Nakano, Ryo Maezono</div>
+      <div class="pub-venue">Advanced Theory and Simulations 6(2), 2200613, 2023</div>
+    </div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">Ab initio molecular dynamics simulation of structural and elastic properties of SiO₂–P₂O₅–Al₂O₃–Na₂O glass</div>
+      <div class="pub-authors">Y. Qian, B. Song, J. Jin, G. I. Prayogo, <span class="me">K. Utimula</span>, K. Nakano, R. Maezono, G. Zhao</div>
+      <div class="pub-venue">Journal of the American Ceramic Society 105(11), 6604–6615, 2022</div>
+    </div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">Shry: Application of Canonical Augmentation to the Atomic Substitution Problem</div>
+      <div class="pub-authors">G. I. Prayogo, A. Tirelli, <span class="me">K. Utimula</span>, K. Hongo, R. Maezono, K. Nakano</div>
+      <div class="pub-venue">Journal of Chemical Information and Modeling 62(12), 2909–2915, 2022</div>
+    </div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">Stochastic estimations of the total number of classes for a clustering having extremely large samples</div>
+      <div class="pub-authors"><span class="me">Keishu Utimula</span>, G. I. Prayogo, K. Nakano, K. Hongo, R. Maezono</div>
+      <div class="pub-venue">Advanced Theory and Simulations 4(5), 2000301, 2021</div>
+    </div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">A quantum annealing approach to ionic diffusion in solids</div>
+      <div class="pub-authors"><span class="me">Keishu Utimula</span>, Tom Ichibha, Genki I. Prayogo, Kenta Hongo, Kousuke Nakano, Ryo Maezono</div>
+      <div class="pub-venue">Scientific Reports 11(1), 7261, 2021</div>
+      <div class="pub-doi"><a href="https://doi.org/10.1038/s41598-021-86274-3" target="_blank">DOI: 10.1038/s41598-021-86274-3</a></div>
+    </div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">Intrinsic electronic defect states of anatase using density functional theory</div>
+      <div class="pub-authors">A. Raghav, A. T. Hanindriyo, <span class="me">K. Utimula</span>, M. Abbasnejad, R. Maezono, E. Panda</div>
+      <div class="pub-venue">Computational Materials Science 184, 109925, 2020</div>
+    </div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">Machine-Learning Clustering Technique Applied to Powder X-Ray Diffraction Patterns to Distinguish Compositions of ThMn₁₂-Type Alloys</div>
+      <div class="pub-authors"><span class="me">Keishu Utimula</span>, R. Hunkao, M. Yano, H. Kimoto, K. Hongo, S. Kawaguchi, et al.</div>
+      <div class="pub-venue">Advanced Theory and Simulations 3(7), 2000039, 2020</div>
+    </div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">Ab Initio Search of Polymer Crystals with High Thermal Conductivity</div>
+      <div class="pub-authors"><span class="me">Keishu Utimula</span>, Tom Ichibha, Ryo Maezono, Kenta Hongo</div>
+      <div class="pub-venue">Chemistry of Materials 31(13), 4649–4656, 2019</div>
+      <div class="pub-doi"><a href="https://doi.org/10.1021/acs.chemmater.9b00020" target="_blank">DOI: 10.1021/acs.chemmater.9b00020</a></div>
+    </div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">Light Absorption Properties and Electronic Band Structures of Lead-Vanadium Oxyhalide Apatites Pb₅(VO₄)₃X (X = F, Cl, Br, I)</div>
+      <div class="pub-authors">M. Nakamura, K. Oqmhula, <span class="me">K. Utimula</span>, M. Eguchi, K. Oka, K. Hongo, R. Maezono, K. Maeda</div>
+      <div class="pub-venue">Chemistry – An Asian Journal 15(4), 540–545, 2020</div>
+      <div class="pub-doi"><a href="https://doi.org/10.1002/asia.201901692" target="_blank">DOI: 10.1002/asia.201901692</a></div>
+    </div>
+
+    <!-- Dissertation -->
+    <div class="pub-group-title fade-in"><span class="lang-en">Dissertation</span><span class="lang-ja">学位論文</span></div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">
+        <span class="lang-en">Exploration of High-Thermal-Conductivity Polymer Crystals Using First-Principles Calculations</span>
+        <span class="lang-ja">第一原理計算を用いた高熱伝導率高分子結晶の探索</span>
+      </div>
+      <div class="pub-authors"><span class="me">
+        <span class="lang-en">Keishu Utimula (Uchimura)</span>
+        <span class="lang-ja">内村 慶舟</span>
+      </span></div>
+      <div class="pub-venue">
+        <span class="lang-en">Doctoral dissertation, JAIST, 2020. Doctor of Materials Science.</span>
+        <span class="lang-ja">博士論文, JAIST, 2020年3月. 博士（マテリアルサイエンス）.</span>
+      </div>
+      <div class="pub-doi"><a href="https://dspace.jaist.ac.jp/dspace/handle/10119/16661" target="_blank">JAIST Repository</a></div>
+    </div>
+
+    <!-- Preprints -->
+    <div class="pub-group-title fade-in"><span class="lang-en">Preprints</span><span class="lang-ja">プレプリント</span></div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">LOGOS-CA: A Cellular Automaton Using Natural Language as State and Rule</div>
+      <div class="pub-authors"><span class="me">Keishu Utimula</span></div>
+      <div class="pub-venue">arXiv:2602.00036, 2026</div>
+      <div class="pub-doi"><a href="https://arxiv.org/abs/2602.00036" target="_blank">arXiv:2602.00036</a></div>
+    </div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">A Model of Silence, or the Probability of "Un Ange Passe"</div>
+      <div class="pub-authors"><span class="me">Keishu Utimula</span></div>
+      <div class="pub-venue">arXiv:2504.13931, 2025</div>
+      <div class="pub-doi"><a href="https://arxiv.org/abs/2504.13931" target="_blank">arXiv:2504.13931</a></div>
+    </div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">Artificial Life using a Book and Bookmarker</div>
+      <div class="pub-authors"><span class="me">Keishu Utimula</span></div>
+      <div class="pub-venue">arXiv:2210.12854, 2022</div>
+      <div class="pub-doi"><a href="https://arxiv.org/abs/2210.12854" target="_blank">arXiv:2210.12854</a></div>
+    </div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">Reinforcement learning autonomously identifying the source of errors for agents in a group mission</div>
+      <div class="pub-authors"><span class="me">Keishu Utimula</span>, Ken-taro Hayaschi, Kousuke Nakano, Kenta Hongo, Ryo Maezono</div>
+      <div class="pub-venue">arXiv:2107.09232, 2021</div>
+      <div class="pub-doi"><a href="https://arxiv.org/abs/2107.09232" target="_blank">arXiv:2107.09232</a></div>
+    </div>
+
+    <!-- Conference -->
+    <div class="pub-group-title fade-in"><span class="lang-en">Conference Presentations &amp; Abstracts</span><span class="lang-ja">学会発表・予稿</span></div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">Autoencoder-based feature space of XRD peak patterns</div>
+      <div class="pub-authors">K. Hongo, R. Maezono, K. Nakano, <span class="me">K. Utimula</span>, J. Team</div>
+      <div class="pub-venue">APS March Meeting 2022, W32.009</div>
+    </div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">Quantum annealing applied to ionic diffusion in solids</div>
+      <div class="pub-authors">R. Maezono, <span class="me">K. Utimula</span>, T. Ichibha, G. Prayogo, K. Nakano, K. Hongo</div>
+      <div class="pub-venue">APS March Meeting 2022, G38.010</div>
+    </div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">Application of combinatorial group theory to the atomic substitution problem</div>
+      <div class="pub-authors">G. I. Prayogo, A. Tirelli, <span class="me">K. Utimula</span>, K. Hongo, R. Maezono, K. Nakano</div>
+      <div class="pub-venue">JSAP Annual Meetings Extended Abstracts, 2022</div>
+    </div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">Application of canonical augmentation to disordered crystal structure generation</div>
+      <div class="pub-authors">G. I. Prayogo, A. Tirelli, <span class="me">K. Utimula</span>, K. Hongo, R. Maezono, K. Nakano</div>
+      <div class="pub-venue">
+        <span class="lang-en">JPS Conference Proceedings 77.1, 1863–1863, 2022</span>
+        <span class="lang-ja">日本物理学会講演概要集 77.1, 1863–1863, 2022</span>
+      </div>
+    </div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">
+        <span class="lang-en">SHRY: High-Throughput Generation of Solid-Solution Models — Python Implementation</span>
+        <span class="lang-ja">SHRY: 固溶体モデルのハイスループット生成 — Python による実装</span>
+      </div>
+      <div class="pub-authors"><span class="me">
+        <span class="lang-en">Keishu Utimula (Uchimura)</span>
+        <span class="lang-ja">内村 慶舟</span>
+      </span>, <span class="lang-en">Kousuke Nakano, Kenta Hongo, Ryo Maezono</span><span class="lang-ja">中野 晃佑，本郷 研太，前園 涼</span></div>
+      <div class="pub-venue">
+        <span class="lang-en">67th JSAP Spring Meeting, 2020</span>
+        <span class="lang-ja">第67回応用物理学会春季学術講演会予稿集, 2020</span>
+      </div>
+    </div>
+
+    <div class="pub-item fade-in">
+      <div class="pub-title">First Principles Calculations of Superconducting Transition Temperature of ThCr₂Si₂-type Structure</div>
+      <div class="pub-authors">Gewinner S. Sinaga, <span class="me">Keishu Utimula</span>, Kousuke Nakano, Kenta Hongo, Ryo Maezono</div>
+      <div class="pub-venue">
+        <span class="lang-en">Conference presentation, c. 2020</span>
+        <span class="lang-ja">学会発表, 2020年前後</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ AWARDS ═══════════ -->
+<section id="awards">
+  <div class="container">
+    <h2 class="section-heading fade-in"><span class="lang-en">Awards</span><span class="lang-ja">受賞</span></h2>
+    <hr class="section-rule fade-in">
+    <ul class="info-list">
+      <li class="info-item fade-in">
+        <span class="info-year">2023</span>
+        <div class="info-content">
+          <strong>Honorable Mention, ISAL Award for Outstanding Student Publication</strong><br>
+          <span class="info-sub">
+            <span class="lang-en">For "Artificial Life using a Book and Bookmarker"</span>
+            <span class="lang-ja">論文「Artificial Life using a Book and Bookmarker」に対して</span>
+          </span>
+        </div>
+      </li>
+      <li class="info-item fade-in">
+        <span class="info-year">&mdash;</span>
+        <div class="info-content">
+          <strong>
+            <span class="lang-en">Outstanding Poster Award</span>
+            <span class="lang-ja">優秀ポスター賞</span>
+          </strong><br>
+          <span class="info-sub">
+            <span class="lang-en">4th Young Researchers' School, "Creation and New Functions of Mixed Anion Compounds" (Grant-in-Aid for Scientific Research on Innovative Areas)</span>
+            <span class="lang-ja">新学術領域研究「複合アニオン化合物の創製と新機能」第4回若手スクール</span>
+          </span>
+        </div>
+      </li>
+      <li class="info-item fade-in">
+        <span class="info-year">&mdash;</span>
+        <div class="info-content">
+          <strong>
+            <span class="lang-en">Research Planning Award</span>
+            <span class="lang-ja">研究企画賞</span>
+          </strong><br>
+          <span class="info-sub">
+            <span class="lang-en">4th Young Researchers' School, "Creation and New Functions of Mixed Anion Compounds" (Grant-in-Aid for Scientific Research on Innovative Areas)</span>
+            <span class="lang-ja">新学術領域研究「複合アニオン化合物の創製と新機能」第4回若手スクール</span>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ FUNDING ═══════════ -->
+<section id="funding" style="background: var(--bg-alt);">
+  <div class="container">
+    <h2 class="section-heading fade-in"><span class="lang-en">Funding &amp; Scholarships</span><span class="lang-ja">獲得資金・奨学金</span></h2>
+    <hr class="section-rule fade-in">
+
+    <div class="pub-group-title fade-in"><span class="lang-en">Research Grants</span><span class="lang-ja">研究資金</span></div>
+    <ul class="info-list">
+      <li class="info-item fade-in">
+        <span class="info-year">2020–2022</span>
+        <div class="info-content">
+          <strong>JSPS KAKENHI (Grant-in-Aid for JSPS Fellows) — 20J14726</strong><br>
+          <span class="info-sub">
+            <span class="lang-en">"Comprehensive Search for High-Thermal-Conductivity Polymers Using First-Principles Calculations and Machine Learning," JPY 1.9M (awarded, later declined)</span>
+            <span class="lang-ja">「第一原理計算と機械学習による高熱伝導率ポリマーの網羅的探索」, 1,900千円（採択後辞退）</span>
+          </span>
+        </div>
+      </li>
+    </ul>
+
+    <div class="pub-group-title fade-in"><span class="lang-en">Scholarships</span><span class="lang-ja">奨学金</span></div>
+    <ul class="info-list">
+      <li class="info-item fade-in">
+        <span class="info-year">&mdash;</span>
+        <div class="info-content">
+          <span class="lang-en">Master's Program Scholarship</span>
+          <span class="lang-ja">博士前期課程奨学金</span>
+        </div>
+      </li>
+      <li class="info-item fade-in">
+        <span class="info-year">&mdash;</span>
+        <div class="info-content">
+          <span class="lang-en">Kagoshima University Academic Excellence Scholarship</span>
+          <span class="lang-ja">鹿児島大学学業成績優秀学生奨学金</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ EDUCATION ═══════════ -->
+<section id="education">
+  <div class="container">
+    <h2 class="section-heading fade-in"><span class="lang-en">Education</span><span class="lang-ja">学歴</span></h2>
+    <hr class="section-rule fade-in">
+    <ul class="info-list">
+      <li class="info-item fade-in">
+        <span class="info-year">2019–2020</span>
+        <div class="info-content">
+          <strong>Japan Advanced Institute of Science and Technology</strong><br>
+          <span class="info-sub">
+            <span class="lang-en">Doctor's Degree, Materials Science</span>
+            <span class="lang-ja">博士（マテリアルサイエンス）</span>
+          </span>
+        </div>
+      </li>
+      <li class="info-item fade-in">
+        <span class="info-year">2017–2019</span>
+        <div class="info-content">
+          <strong>Japan Advanced Institute of Science and Technology</strong><br>
+          <span class="info-sub">
+            <span class="lang-en">Master's Degree, Material Science</span>
+            <span class="lang-ja">修士（マテリアルサイエンス）</span>
+          </span>
+        </div>
+      </li>
+      <li class="info-item fade-in">
+        <span class="info-year">2013–2017</span>
+        <div class="info-content">
+          <strong>Kagoshima University</strong><br>
+          <span class="info-sub">
+            <span class="lang-en">Bachelor's Degree, Physics</span>
+            <span class="lang-ja">学士（物理学）</span>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Keishu Utimula &middot; <a href="mailto:mwkumk1702@icloud.com">mwkumk1702@icloud.com</a></p>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+// Language toggle
+function toggleLang() {
+  const body = document.body;
+  const btn = document.getElementById('langToggle');
+  body.classList.toggle('ja');
+  btn.textContent = body.classList.contains('ja') ? 'English' : '日本語';
+}
+
+// Topbar scroll shadow
+const topbar = document.getElementById('topbar');
+window.addEventListener('scroll', () => {
+  topbar.classList.toggle('scrolled', window.scrollY > 10);
+}, { passive: true });
+
+// Fade-in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Lightbox
+function openLightbox(img) {
+  const lb = document.getElementById('lightbox');
+  document.getElementById('lightbox-img').src = img.src;
+  lb.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+
+</body>
+</html>
